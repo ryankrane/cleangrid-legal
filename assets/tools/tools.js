@@ -281,8 +281,8 @@
     }
     const pick = k => { tab = k; $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === k)); draw(); };
     sort.onchange = draw;
-    // Safari empties the field when someone comes back to the page, and the list has to follow
-    addEventListener('pageshow', e => { if (e.persisted) draw(); });
+    // Safari can empty a field just after someone comes back to the page, and the list has to follow
+    addEventListener('pageshow', e => { if (e.persisted) setTimeout(draw, 100); });
     search.oninput = () => { draw(); clearTimeout(calls); calls = setTimeout(() => say(many(matches, 'name')), 800); };
 
     const count = $('.count input', result);
