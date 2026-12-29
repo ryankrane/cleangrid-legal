@@ -1,4 +1,5 @@
 @font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Anybody;src:url(anybody-accents.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap;unicode-range:U+A1,U+AB,U+B7,U+BB,U+BF,U+C0-D6,U+D8-E8,U+EA-FF}
 @font-face{font-family:Anybody-fallback;src:local("Arial Bold"),local("Arial-BoldMT");font-weight:100 900;size-adjust:95%;ascent-override:88%;descent-override:22%;line-gap-override:0%}
 @view-transition{navigation:auto}
 :root{color-scheme:light dark;--bg:#fff;--ink:#000;--soft:#666;--line:#dbdbdb;--panel:#f2f2f2;--raised:#fff;--link:#0064d1;--blue:#0095f6;--red:#d9293e;--ghost:#d4d4d4;--gap:2px;--pad:max(clamp(1.25rem,4vw,3.5rem),calc(50vw - 46rem));
@@ -30,8 +31,9 @@ img{display:block;max-width:100%;height:auto}
 .foot p{margin:0}
 .fine{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);padding-top:.45rem}
 .fine p{padding-block:.8rem}
-.fine a{display:inline-block;padding-block:.8rem;margin-block:-.8rem;color:inherit;margin-left:1.25rem}
-.fine a:first-child{margin-left:0}
+.fine p:last-child{padding-block:0}
+.fine a{display:inline-block;padding-block:.8rem;color:inherit;margin-right:1.25rem}
+.fine a:last-child{margin-right:0}
 .wordmark{display:flex;justify-content:center;font:850 16.7vw/.95 var(--display);letter-spacing:-.03em;white-space:nowrap;cursor:default;user-select:none;-webkit-user-select:none;touch-action:pan-y;padding-bottom:.09em}
 .wordmark span{font-stretch:var(--w,100%)}
 
@@ -355,3 +357,6 @@ html:not(.js) .mini canvas{display:none}
 .cells4 :checked+.art{transform:translate(-2rem,110vh) rotate(38deg);visibility:hidden}
 .cells4 :focus-visible+.art{outline:3px solid var(--blue);outline-offset:3px}
 .lost{overflow:clip}
+figure{margin:0 0 2.5rem}
+figure img{width:100%;height:auto;display:block}
+figcaption{color:var(--soft);font-size:.95rem;margin-top:.6rem}
