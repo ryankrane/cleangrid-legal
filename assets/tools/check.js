@@ -434,7 +434,8 @@
     function candidates(word) {
       let starts = word.forms;
       if (word.isMasked) {
-        const found = new Set();
+        // A star may hide a letter, but in "weed*" it hides nothing, so the word itself counts as well.
+        const found = new Set(word.forms);
         for (const form of word.forms) {
           if (!form.includes("*")) continue;
           for (const start of startsByLength.get(characters(form).length) ?? []) if (matchesMasked(start, form)) found.add(start);
