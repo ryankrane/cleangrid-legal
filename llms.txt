@@ -1,0 +1,21 @@
+# CleanGrid
+
+> CleanGrid is a repost remover for iPhone. See every TikTok or Instagram repost on your profile in one grid, pick what goes, and clear it at a careful pace.
+
+Not released yet. Coming to the App Store for iPhone. CleanGrid by RK Labs, LLC. Not affiliated with TikTok, Instagram or Meta.
+
+## Guides
+
+- [How to Remove All Your TikTok Reposts](https://ryankrane.github.io/cleangrid-legal/remove-all-tiktok-reposts/): TikTok has no button that removes all reposts at once. You can undo them one at a time: open the video from your Reposts tab, tap Share, then Remove repost. To clear hundreds, you need a tool that repeats that step for you.
+- [How to Remove All Your Instagram Reposts](https://ryankrane.github.io/cleangrid-legal/remove-all-instagram-reposts/): Instagram can do this without any extra app. Open your profile, tap the menu, then Your activity, then Reposts. Tap Select, choose the reposts and tap Delete. There is no single button for all of them, so a long list still takes some tapping.
+- [How to Unlike All TikTok Videos](https://ryankrane.github.io/cleangrid-legal/unlike-all-tiktok-videos/): TikTok has no way to unlike everything at once. Open the heart tab on your profile, open a video and tap the heart to take the like back. If you only want other people to stop seeing your likes, you can hide the list in one step instead.
+- [How to Delete All Your TikTok Favorites](https://ryankrane.github.io/cleangrid-legal/delete-all-tiktok-favorites/): We found no built-in way to clear all TikTok favorites at once. Open the Favorites tab on your profile, open a video and tap the bookmark to remove it. Deleting a collection doesn’t help, because its videos stay in your Favorites.
+- [TikTok Reposts Won’t Delete or Keep Coming Back](https://ryankrane.github.io/cleangrid-legal/tiktok-reposts-wont-delete/): Most often the repost is gone and the list is out of date. Close TikTok fully, reopen it and open the video’s Share menu. If it says Repost, the removal worked. If it says Remove repost, it didn’t, and TikTok may be limiting your account for a while.
+- [Who Can See Your TikTok Reposts?](https://ryankrane.github.io/cleangrid-legal/who-can-see-tiktok-reposts/): Anyone who can open your profile can see your reposts. On a public account that is everyone. On a private account it is only the followers you approved. TikTok has no setting that hides the Reposts tab, so to hide a repost you have to remove it.
+- [How to See Who Doesn’t Follow You Back on TikTok](https://ryankrane.github.io/cleangrid-legal/tiktok-who-doesnt-follow-back/): Open your profile, tap Following and look at the button next to each name. Friends means you follow each other. Following means they don’t follow you back. TikTok has no filter for this, so with a long list you have to scroll through it.
+- [How to Unlike or Unsave Instagram Posts in Bulk](https://ryankrane.github.io/cleangrid-legal/bulk-unlike-unsave-instagram/): Instagram can do both without an extra app. For likes, open Your activity, then Likes, tap Select, choose posts and tap Unlike. For saved posts, open Saved, then All posts, tap the three dots, then Select, and tap Unsave.
+
+## App
+
+- [Support](https://ryankrane.github.io/cleangrid-legal/support.html)
+- [Privacy policy](https://ryankrane.github.io/cleangrid-legal/privacy.html)

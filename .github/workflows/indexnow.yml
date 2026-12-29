@@ -1,0 +1,29 @@
+# Tells Bing and the other IndexNow search engines about the pages after each change. Google doesn't take part.
+name: Announce pages to search engines
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", ".github/workflows/indexnow.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the new sitemap to be live, then send its addresses
+        run: |
+          key=acbe4316d66a0e3f0d42c30e000cd7b9
+          site=$(grep -o '<loc>[^<]*' sitemap.xml | head -1 | sed 's/<loc>//')
+          for try in $(seq 1 40); do
+            if curl -fsSL "${site}sitemap.xml?$RANDOM" | cmp -s - sitemap.xml; then live=1; break; fi
+            sleep 15
+          done
+          [ -n "${live:-}" ] || { echo "The new sitemap never went live"; exit 1; }
+          sleep 30
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -Rn --arg key "$key" --arg site "$site" \
+            '{host: ($site | split("/")[2]), key: $key, keyLocation: ($site + $key + ".txt"), urlList: [inputs]}' > body.json
+          cat body.json
+          curl -sS --fail-with-body -w '\nIndexNow answered %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow
