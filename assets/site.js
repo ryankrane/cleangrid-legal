@@ -222,7 +222,8 @@
     seconds = +took; draw();
   };
   range.addEventListener('input', draw);
-  new ResizeObserver(draw).observe(canvas);
+  let width = 0; // only a new width needs a new drawing, and an unstyled canvas can't grow by itself
+  new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== width && getComputedStyle(canvas).display !== 'inline') { width = w; draw(); } }).observe(canvas);
 
   /* ---- The app, working ---- */
   const phone = $('.phone'), grid = $('.p-grid', phone), pbar = $('.p-bar', phone), run = $('.p-run', phone), hist = $('.p-hist', phone);
