@@ -1,8 +1,8 @@
-# CleanGrid
+# Uncringed
 
-> CleanGrid is a repost remover for iPhone. See every TikTok or Instagram repost on your profile in one grid, pick what goes, and clear it at a careful pace.
+> Uncringed is a repost remover for iPhone. See every TikTok or Instagram repost on your profile in one grid, pick what goes, and clear it at a careful pace.
 
-Not released yet. Coming to the App Store for iPhone. CleanGrid by RK Labs, LLC. Not affiliated with TikTok, Instagram or Meta.
+Not released yet. Coming to the App Store for iPhone. Uncringed by RK Labs, LLC. Not affiliated with TikTok, Instagram or Meta.
 
 ## Guides
 
