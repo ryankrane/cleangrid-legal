@@ -18,6 +18,12 @@ h3{font-size:1.1rem;line-height:1.3;letter-spacing:-.005em;margin:1.75rem 0 .25r
 p{margin:.65rem 0;text-wrap:pretty}
 li{margin:.45rem 0}
 ol,ul{padding-left:1.4rem}
+.ticks{list-style:none;padding:0}
+.ticks li{padding-left:2.5rem;margin:.9rem 0}
+.ticks label{cursor:pointer;margin-left:-2.5rem}
+.ticks input{width:1.5rem;height:1.5rem;margin:0 .75rem 0 0;vertical-align:-.35rem;accent-color:#0070d6;cursor:pointer}
+.ticks li:has(:checked){color:var(--soft)}
+.ticks :checked+b{text-decoration:line-through}
 img{display:block;max-width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
