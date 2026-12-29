@@ -41,6 +41,13 @@ Not released yet. Coming to the App Store for iPhone. Uncringed by RK Labs, LLC.
 - [Cómo eliminar todos tus favoritos de TikTok (videos guardados)](https://uncringed.com/es/eliminar-favoritos-tiktok/)
 - [Cómo saber gratis quién te dejó de seguir en TikTok](https://uncringed.com/es/quien-me-dejo-de-seguir-tiktok/)
 
+## Free tools, no sign-in, files stay in the browser
+
+- [Social media check](https://uncringed.com/social-media-check/): Check your own comments, captions and bio for words an employer or school might mind. Free, no sign-up, and nothing you paste or open leaves your browser.
+- [TikTok repost counter](https://uncringed.com/tiktok-repost-counter/): Count your TikTok reposts from the rows on your profile, or open your TikTok data file to see them by month and year. Free, no sign-in, nothing is uploaded.
+- [TikTok unfollowers checker](https://uncringed.com/tiktok-unfollowers-checker/): Open your own TikTok data file and see who doesn’t follow you back. Add a second file to see who left. Free, no sign-in, and the file stays in your browser.
+- [Instagram unfollowers checker](https://uncringed.com/instagram-unfollowers-checker/): Open Instagram’s own export and see who doesn’t follow you back. Add a second file to see who unfollowed you. Free, no login, the file stays in your browser.
+
 ## App
 
 - [Support](https://uncringed.com/support.html)
