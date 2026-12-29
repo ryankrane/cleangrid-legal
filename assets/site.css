@@ -79,7 +79,8 @@ img{display:block;max-width:100%;height:auto}
 .end .next{gap:.4rem 1.25rem}
 html:not(.js) .byhand{display:block}
 @media (max-width:43.99rem){.wall:has(.end:not([hidden])) .hole .undo{display:none}}
-@media (max-width:22rem){.top nav{gap:1rem;font-size:.88rem}}
+@media (max-width:26rem){.top{column-gap:.6rem}.top nav{gap:.95rem;font-size:.9rem}}
+@media (max-width:22rem){.top nav{gap:.8rem;font-size:.85rem}.brand{font-size:1.05rem}}
 .end[hidden]{display:none}
 .end p{margin:0;font:semi-condensed 660 clamp(2rem,13.2vw,6rem)/1 var(--display);letter-spacing:-.005em;animation:relax 1.1s both linear}
 @media (hover:none){.tile:not(.gone) .check{opacity:1}}
