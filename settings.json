@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29T00:53:57Z",
+  "freeRemovals": 25,
+  "profileRepostsURLTemplate": "https://www.instagram.com/{username}/reposts/",
+  "activityLikesURL": "https://www.instagram.com/your_activity/interactions/likes/",
+  "savedPostsURLTemplate": "https://www.instagram.com/{username}/saved/all-posts/",
+  "postURLTemplate": "https://www.instagram.com/p/{shortcode}/",
+  "handleProbeURL": "https://www.instagram.com/your_activity/interactions/reposts/",
+  "itemLinkSelector": "a[href*='/p/'], a[href*='/reel/']",
+  "thumbnailSelector": "img",
+  "ownAvatarSelector": "a[href] img[alt$=\"'s profile picture\"]",
+  "unrepostButtonAriaLabels": ["Remove repost", "Reposted", "Unrepost"],
+  "repostControl": {
+    "selector": "svg[aria-label='Repost'][viewBox='0 0 24 24'], svg[aria-label='Remove repost'], svg[aria-label='Reposted'], svg[aria-label='Unrepost']",
+    "activeLabels": ["Remove repost", "Reposted", "Unrepost"],
+    "inactiveLabels": [],
+    "activeIconLengths": [567],
+    "inactiveIconLengths": [544],
+    "ownBadgeSelector": "svg[aria-label='Repost'][viewBox='0 0 22 22']"
+  },
+  "repostBadge": {
+    "selectors": ["circle[fill='#7638FA']", "svg[aria-label='Repost'][viewBox='0 0 22 22']"],
+    "provenTexts": ["You reposted this"],
+    "removeTexts": ["Delete", "Remove", "Remove repost"]
+  },
+  "saveControl": {
+    "selector": "svg[aria-label='Remove'][viewBox='0 0 24 24'], svg[aria-label='Save'][viewBox='0 0 24 24']",
+    "activeLabels": ["Remove"],
+    "inactiveLabels": ["Save"],
+    "activeIconLengths": [],
+    "inactiveIconLengths": []
+  },
+  "activityList": {
+    "selectTexts": ["Select"],
+    "cancelTexts": ["Cancel"],
+    "checkboxSelector": "[aria-label='Toggle checkbox']",
+    "actionTexts": ["Unlike"]
+  },
+  "emptyStateTexts": ["No reposts yet", "No posts yet", "No saved posts", "Start saving", "You haven't liked anything", "No results", "Nothing here"],
+  "confirmDialogButtonTexts": ["Remove", "Remove repost", "Undo repost", "Remove from reposts", "Confirm", "Unlike"],
+  "rateLimitIndicators": [
+    "Try Again Later",
+    "We restrict certain activity",
+    "We limit how often",
+    "Action Blocked",
+    "Please wait a few minutes"
+  ],
+  "challengePathFragments": ["/challenge", "/checkpoint", "/accounts/suspended"],
+  "loginPathFragments": ["/accounts/login", "/accounts/emailsignup"],
+  "defaultPacing": { "minDelaySeconds": 2.5, "maxDelaySeconds": 4.5, "dailyCap": 250 },
+  "tiktok": {
+    "homePath": "/setting",
+    "readyFlag": "MSSDK_INITIALIZED",
+    "loginPath": "/login",
+    "loginPathFragments": ["/login", "/signup"],
+    "listPaths": {
+      "reposts": "/api/repost/item_list/",
+      "likes": "/api/favorite/item_list/",
+      "saved": "/api/user/collect/item_list/",
+      "following": "/api/user/list/"
+    },
+    "removePaths": {
+      "reposts": "/tiktok/v1/upvote/delete",
+      "likes": "/api/commit/item/digg/",
+      "saved": "/api/item/collect/",
+      "following": "/api/commit/follow/user/"
+    },
+    "putBackPath": "/tiktok/v1/upvote/publish",
+    "checkHeaders": ["bdturing-verify", "x-tt-verify"],
+    "checkCodes": [10000, 10113, 10114],
+    "signedOutCodes": [8, 2483, 10102],
+    "limitWords": ["too many", "too fast", "too frequent", "frequently", "try again later", "slow down"],
+    "defaultPacing": { "minDelaySeconds": 1, "maxDelaySeconds": 2, "dailyCap": 1000, "restEvery": 40 },
+    "unfollowPacing": { "minDelaySeconds": 5, "maxDelaySeconds": 10, "dailyCap": 100, "restEvery": 20 }
+  }
+}
