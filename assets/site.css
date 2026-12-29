@@ -93,7 +93,7 @@ html:not(.js) .byhand{display:block}
 .lead{font-size:clamp(1.1rem,1.42vw,1.6rem);max-width:27em}
 .tile:nth-child(n+19){display:block}
 }
-@media (min-width:64rem) and (max-width:74rem){.hole{padding-block:.5rem}.hole h1{font-size:5.3vw;margin-bottom:.6rem}.lead{font-size:1.02rem;line-height:1.4}.next{margin-top:.9rem}}
+@media (min-width:64rem) and (max-width:74rem){.hole{padding-block:.5rem;align-self:start}.hole h1{font-size:5.3vw;margin-bottom:.6rem}.lead{font-size:1.02rem;line-height:1.4}.next{margin-top:.9rem}}
 
 .bar{position:sticky;bottom:max(1rem,env(safe-area-inset-bottom));z-index:5;width:min(27rem,calc(100% - 1.5rem));margin:-5.25rem auto 1rem;min-height:4.25rem;display:none;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.35rem;padding:.55rem .55rem .55rem 1.4rem;border-radius:2.125rem;background:var(--raised);box-shadow:0 0 0 1px rgb(0 0 0/.08),0 10px 34px rgb(0 0 0/.24)}
 .js .bar{display:flex}
@@ -302,7 +302,7 @@ tbody th{font-weight:650}
 #guides ul{margin:0;border-top:1px solid var(--line)}
 #guides h3{font-size:1.2rem;margin:2.5rem 0 .75rem}
 #guides li a{font-size:1.1rem;transition:padding .25s}
-@media (min-width:52rem){#guides section{display:grid;grid-template-columns:1fr 3fr;gap:3.5rem;border-top:1px solid var(--line);margin-top:1.75rem}#guides section+section{margin-top:0}#guides section h3{margin:1.6rem 0 0}#guides ul{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem;border:0}#guides section li:last-child,#guides section li:nth-last-child(2):nth-child(odd){border:0}#guides li a:hover{padding-left:.6rem}}
+@media (min-width:52rem){#guides section{display:grid;grid-template-columns:1fr 3fr;column-gap:3.5rem;border-top:1px solid var(--line);margin-top:1.75rem}#guides section+section{margin-top:0}#guides section h3{margin:1.6rem 0 0}#guides ul{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem;border:0}#guides .more{grid-column:2;border-top:1px solid var(--line)}#guides section li:last-child,#guides section li:nth-last-child(2):nth-child(odd){border:0}#guides li a:hover{padding-left:.6rem}}
 
 /* Guides, support and privacy */
 .page{max-width:44rem;margin-inline:auto;padding:1.5rem 1.25rem 0}

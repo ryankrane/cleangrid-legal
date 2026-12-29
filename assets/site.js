@@ -31,7 +31,9 @@
       h1.innerHTML = 'Nothing to<br>see here.';
       // Scrolled past the headline, as on most phones? Then the ending plays where the visitor is.
       // The words take the middle row, with a row of squares above and below.
-      if (away) {
+      // On wide screens only one row sits below, so the headline comes back into view instead.
+      if (away && innerWidth >= 1024) h1.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+      else if (away) {
         end.hidden = false;
         end.style.top = mid - box.top - end.offsetHeight / 2 + 'px';
       }
