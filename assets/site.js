@@ -137,7 +137,8 @@
   const last = $('.next', wall);
   const bar = $('.bar');
   const dock = () => {
-    const tight = last.getBoundingClientRect().bottom > innerHeight - 92, wide = innerWidth >= 1024;
+    // Measured against the bar itself: Safari's innerHeight can include the area behind its toolbar
+    const tight = last.getBoundingClientRect().bottom - wall.getBoundingClientRect().top > bar.offsetTop - 8, wide = innerWidth >= 1024;
     bar.classList.toggle('side', tight && wide);
     bar.classList.toggle('away', !busy && (!end.hidden || (tight && !wide)));
   };

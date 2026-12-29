@@ -1,5 +1,5 @@
 @font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:Anybody-fallback;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:92%;ascent-override:88%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:Anybody-fallback;src:local("Arial Bold"),local("Arial-BoldMT");font-weight:100 900;size-adjust:95%;ascent-override:88%;descent-override:22%;line-gap-override:0%}
 @view-transition{navigation:auto}
 :root{color-scheme:light dark;--bg:#fff;--ink:#000;--soft:#666;--line:#dbdbdb;--panel:#f2f2f2;--raised:#fff;--link:#0064d1;--blue:#0095f6;--red:#d9293e;--ghost:#d4d4d4;--gap:2px;--pad:max(clamp(1.25rem,4vw,3.5rem),calc(50vw - 46rem));
 --display:Anybody,Anybody-fallback,"Arial Black",sans-serif;--text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
@@ -161,7 +161,9 @@ html:not(.js) .byhand .say{grid-template-columns:1fr}
 .demo>h2,.can h2,.trust h2,.faq h2,#guides h2{font-size:clamp(2.1rem,4.8vw,4rem);line-height:1.05;letter-spacing:-.005em;margin:0 0 1rem;max-width:14em}
 @media (min-width:46rem){.demo>h2,.demo>p{max-width:min(34rem,40%)}}
 .stage{display:grid;justify-items:center}
-.stick{position:sticky;top:0;z-index:2;width:100%;display:grid;place-items:center;padding:1rem 0 .75rem;background:var(--tone);transition:background .5s}
+.stick{position:sticky;top:0;z-index:2;width:100%;display:grid;place-items:center;padding:1rem 0 .75rem;background:var(--tone);transition:background .5s,box-shadow .5s}
+/* Safari colours the strip behind the clock after a sticky block as wide as the page, and keeps it. So this one is a little narrower, and its shadow fills the sides. */
+@media (max-width:45.99rem){.stick{width:90%;justify-content:center;box-shadow:3rem 0 var(--tone),-3rem 0 var(--tone)}}
 .js .step{min-height:46svh}
 .step{padding-bottom:1.5rem;padding-top:1.25rem;max-width:26rem}
 .step h3{text-wrap:balance;font:semi-condensed 660 1.6rem/1.08 var(--display);letter-spacing:-.005em;margin:0 0 .6rem}
