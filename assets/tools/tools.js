@@ -281,6 +281,8 @@
     }
     const pick = k => { tab = k; $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === k)); draw(); };
     sort.onchange = draw;
+    // Safari empties the field when someone comes back to the page, and the list has to follow
+    addEventListener('pageshow', e => { if (e.persisted) draw(); });
     search.oninput = () => { draw(); clearTimeout(calls); calls = setTimeout(() => say(many(matches, 'name')), 800); };
 
     const count = $('.count input', result);
@@ -370,8 +372,15 @@
       squares(g, 0, 0, box.width, box.height, total, '#000');
     }
     rowsIn.oninput = pace.oninput = draw;
+    // The number to start with is an example: typing replaces it instead of adding to it
+    const example = rowsIn.value;
+    let isExample = true;
+    rowsIn.placeholder = example;
+    rowsIn.addEventListener('focus', () => { if (isExample) rowsIn.value = ''; else rowsIn.select(); });
+    rowsIn.addEventListener('input', () => { isExample = false; });
+    rowsIn.addEventListener('blur', () => { if (isExample) rowsIn.value = example; });
     $$('.lastrow button').forEach((b, i) => { b.onclick = () => { last = i + 1; $$('.lastrow button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }; });
-    $$('.steps2 button').forEach(b => { b.onclick = () => { rowsIn.value = Math.max(0, (parseInt(rowsIn.value, 10) || 0) + +b.dataset.add); draw(); }; });
+    $$('.steps2 button').forEach(b => { b.onclick = () => { if (isExample) rowsIn.value = example; isExample = false; rowsIn.value = Math.max(0, (parseInt(rowsIn.value, 10) || 0) + +b.dataset.add); draw(); }; });
     addEventListener('resize', draw);
     draw();
 
@@ -380,12 +389,12 @@
       const c = el('canvas', { width: 1080, height: 1350 }), g = c.getContext('2d');
       g.fillStyle = '#ffb3e0'; g.fillRect(0, 0, 1080, 1350);
       g.fillStyle = '#000';
-      g.fontStretch = 'semi-condensed';
+      // Setting the font resets the width, so the width is part of it
       let size = 330;
-      do { g.font = `660 ${size -= 6}px Anybody, Arial Black, sans-serif`; } while (g.measureText(num(total)).width > 936);
+      do { g.font = `semi-condensed 660 ${size -= 6}px Anybody, Arial Black, sans-serif`; } while (g.measureText(num(total)).width > 936);
       g.fillText(num(total), 72 - size * .04, 72 + size * .76);
       let y = 72 + size * .76;
-      g.font = '660 84px Anybody, Arial Black, sans-serif';
+      g.font = 'semi-condensed 660 84px Anybody, Arial Black, sans-serif';
       g.fillText(`${total === 1 ? 'repost' : 'reposts'} on my TikTok${since ? '' : '.'}`, 72, y += 116, 936);
       if (since) g.fillText(`since ${since}.`, 72, y += 92, 936);
       g.font = '500 40px -apple-system, "Segoe UI", Roboto, sans-serif';
@@ -464,7 +473,7 @@
     /** The text again, with the found words marked. */
     function marked(text, hits) {
       const out = []; let at = 0;
-      for (const hit of [...hits].sort((a, b) => a.start - b.start)) {
+      for (const hit of hits.flatMap(h => [h, ...(h.again ?? [])]).sort((a, b) => a.start - b.start)) {
         if (hit.start < at) continue;
         out.push(text.slice(at, hit.start), el('mark', null, text.slice(hit.start, hit.end)));
         at = hit.end;
@@ -484,7 +493,7 @@
       if (mine !== turn || !value) return;
       let at = 0, unread = 0; const hits = [];
       lines.forEach((line, i) => {
-        if (value[i].readable) hits.push(...value[i].hits.filter(h => !off.has(h.topic)).map(h => ({ ...h, start: h.start + at, end: h.end + at })));
+        if (value[i].readable) hits.push(...value[i].hits.filter(h => !off.has(h.topic)).map(h => ({ ...h, start: h.start + at, end: h.end + at, again: h.again?.map(a => ({ start: a.start + at, end: a.end + at })) })));
         else if (line.trim()) unread++;
         at += line.length + 1;
       });
