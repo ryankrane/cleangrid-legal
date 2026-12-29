@@ -479,9 +479,12 @@
         const start = words[span.from].start, end = words[span.to - 1].end;
         const quote = characters(text.slice(start, end)).map(c => (isSpace(c) ? " " : c)).join("").split(" ").filter(Boolean).join(" ");
         const key = quote.normalize().toLowerCase(), earlier = quoted.get(span.topic) ?? [];
-        if (earlier.some(other => other.includes(key))) continue;
-        quoted.set(span.topic, [...earlier, key]);
-        result.push({ topic: span.topic, words: quote, start, end });
+        // Named once, but marked in the text wherever it comes back
+        const same = earlier.find(other => other.key.includes(key));
+        if (same) { if (start >= same.hit.end) (same.hit.again ??= []).push({ start, end }); continue; }
+        const hit = { topic: span.topic, words: quote, start, end };
+        quoted.set(span.topic, [...earlier, { key, hit }]);
+        result.push(hit);
       }
       return result;
     }
