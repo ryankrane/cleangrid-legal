@@ -1,13 +1,15 @@
-// Home page only. Everything here is an extra: the page reads the same without it.
+// The home page, and the small time tool in some guides. Everything here is an extra: the pages read the same without it.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  const base = new URL('.', document.currentScript.src).href;
   document.documentElement.classList.add('js');
   const pressed = el => el.getAttribute('aria-pressed') === 'true';
   const press = (el, on) => el.setAttribute('aria-pressed', on);
 
   /* ---- The wall ---- */
+  if ($('.wall')) {
   const wall = $('.wall'), h1 = $('h1', wall), title = h1.innerHTML;
   const [status, hint] = [$('.bar b'), $('.bar span')], quiet = $('.bar .quiet'), go = $('.bar .go'), say = $('.wall .sr'), end = $('.end');
   const tiles = $$('.tile', wall);
@@ -22,23 +24,21 @@
     if (busy) return;
     if (clear && !wall.classList.contains('clear')) {
       // The empty cells blink in a wave, starting in the middle
-      const box = wall.getBoundingClientRect();
-      shown().forEach(t => { const b = t.getBoundingClientRect(); t.style.setProperty('--d', (Math.hypot(b.x + b.width / 2 - box.x - box.width / 2, b.y + b.height / 2 - box.y - box.height / 2) / box.width * .9).toFixed(2) + 's'); });
+      const box = wall.getBoundingClientRect(), low = shown().filter(t => t.getBoundingClientRect().top > h1.getBoundingClientRect().bottom);
+      const away = h1.getBoundingClientRect().bottom < 40, one = low[0].getBoundingClientRect();
+      const mid = away ? one.top + one.height * 1.5 + 2 : box.y + box.height / 2;
+      shown().forEach(t => { const b = t.getBoundingClientRect(); t.style.setProperty('--d', (Math.hypot(b.x + b.width / 2 - innerWidth / 2, b.y + b.height / 2 - mid) / Math.hypot(innerWidth / 2, box.height / 2) * .45).toFixed(2) + 's'); });
       h1.innerHTML = 'Nothing to<br>see here.';
       // Scrolled past the headline, as on most phones? Then the ending plays where the visitor is.
-      if (h1.getBoundingClientRect().bottom < 40) {
+      // The words take the middle row, with a row of squares above and below.
+      if (away) {
         end.hidden = false;
-        // It takes the place of the two whole rows nearest the middle of the screen
-        const under = shown().filter(t => t.getBoundingClientRect().top > h1.getBoundingClientRect().bottom), first = under[0].getBoundingClientRect();
-        const row = first.height + 2, rows = under.length / 3;
-        const k = Math.max(0, Math.min(rows - 2, Math.round((innerHeight / 2 - first.top) / row - 1)));
-        end.style.top = first.top - box.top + k * row + 'px';
-        end.style.minHeight = 2 * row + 'px';
+        end.style.top = mid - box.top - end.offsetHeight / 2 + 'px';
       }
     } else if (!clear) { h1.innerHTML = title; end.hidden = true; }
     $('.next .undo', wall).hidden = !clear;
-    dock();
     wall.classList.toggle('clear', clear);
+    dock();
     status.textContent = clear ? 'All clear' : picked.length ? `${picked.length} selected` : `${left.length} reposts`;
     hint.textContent = clear ? 'Feels better already' : left.length < all && !picked.length ? `${all - left.length} removed` : drags ? 'Drag across to pick more' : 'Tap to pick more';
     quiet.hidden = clear;
@@ -133,12 +133,24 @@
   go.onclick = () => go.classList.contains('back') ? putBack() : remove();
   // The bar waits until it wouldn't cover the words
   const last = $('.next', wall);
-  const dock = () => $('.bar').classList.toggle('away', !busy && (!end.hidden || last.getBoundingClientRect().bottom > innerHeight - 92));
+  const bar = $('.bar');
+  const dock = () => {
+    const tight = last.getBoundingClientRect().bottom > innerHeight - 92, wide = innerWidth >= 1024;
+    bar.classList.toggle('side', tight && wide);
+    bar.classList.toggle('away', !busy && (!end.hidden || (tight && !wide)));
+  };
   addEventListener('scroll', dock, { passive: true });
-  addEventListener('resize', () => { dock(); busy || paint(); });
+  addEventListener('resize', () => {
+    // More columns can bring more tiles. On a cleared wall they are gone too.
+    if (wall.classList.contains('clear')) here().forEach(t => { press(t, false); t.classList.add('gone'); t.setAttribute('aria-disabled', true); });
+    dock(); busy || paint();
+  });
   paint(); dock();
 
+  }
+
   /* ---- How long by hand ---- */
+  if ($('#count')) {
   const range = $('#count'), canvas = $('.byhand canvas'), pen = canvas.getContext('2d');
   const amount = () => { const v = 10 * 300 ** (range.value / 100); return v < 100 ? Math.round(v / 5) * 5 : v < 1000 ? Math.round(v / 25) * 25 : Math.round(v / 100) * 100; };
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -150,8 +162,8 @@
     const n = amount(), ratio = Math.min(2, devicePixelRatio), w = canvas.clientWidth, h = canvas.clientHeight;
     range.style.setProperty('--p', range.value + '%');
     range.setAttribute('aria-valuetext', `${n} reposts, ${time(n)}`);
-    $('#n').textContent = n.toLocaleString('en-US');
-    $('#t').textContent = time(n);
+    $$('[data-n]').forEach(e => { e.textContent = n.toLocaleString('en-US'); });
+    $$('[data-t]').forEach(e => { e.textContent = time(n); });
     if (canvas.width !== w * ratio) { canvas.width = w * ratio; canvas.height = h * ratio; }
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     pen.clearRect(0, 0, w, h);
@@ -166,9 +178,8 @@
     if (n > 60) tw = w / cols;
     const gap = Math.min(2, tw * .1), W = Math.max(1, Math.round((tw - gap) * ratio)), H = Math.max(1, Math.round((th - gap) * ratio));
     if (seconds) {
-      const left = Math.max(0, n - done), secs = left * seconds;
-      const rest = secs < 60 ? plural(Math.max(1, Math.round(secs)), 'second') : time(secs / 10);
-      told.textContent = left ? `${seconds} seconds. At that pace, the other ${left.toLocaleString('en-US')} take you ${rest}, without a break.`
+      const left = Math.max(0, n - done);
+      told.textContent = left ? `${seconds} seconds, and you had nothing to scroll past. In TikTok, count on about ten. ${left.toLocaleString('en-US')} to go.`
         : `${seconds} seconds. You did them all by hand. Impressive, and a little worrying.`;
     }
     if (!sprite.naturalWidth) return;
@@ -194,11 +205,13 @@
   const sprite = new Image();
   let small = [], done = 0, seconds;
   sprite.onload = draw;
-  sprite.onerror = () => { sprite.onerror = null; sprite.src = 'assets/wall.webp'; };
-  new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); sprite.src = 'assets/wall.avif'; } }, { rootMargin: '600px' }).observe(canvas);
+  sprite.onerror = () => { sprite.onerror = null; sprite.src = base + 'wall.webp'; };
+  new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); sprite.src = base + 'wall.avif'; } }, { rootMargin: '600px' }).observe(canvas);
 
   // Do one by hand, against the clock
-  const hand = $('.hand'), open = $('.h-open'), share = $('.h-share'), sheet = $('.h-sheet'), told = $('.h-say');
+  const hand = $('.hand'), told = $('.h-say');
+  if (hand) {
+  const open = $('.h-open'), share = $('.h-share'), sheet = $('.h-sheet');
   const clock = $('.h-clock');
   let since = 0, ticking = 0;
   const elapsed = () => ((performance.now() - since) / 1000).toFixed(1);
@@ -221,11 +234,15 @@
     hand.classList.remove('open'); sheet.hidden = true; open.hidden = false; $('span', open).textContent = 'Open the next'; open.focus({ preventScroll: true });
     seconds = +took; draw();
   };
+  }
   range.addEventListener('input', draw);
   let width = 0; // only a new width needs a new drawing, and an unstyled canvas can't grow by itself
   new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== width && getComputedStyle(canvas).display !== 'inline') { width = w; draw(); } }).observe(canvas);
 
+  }
+
   /* ---- The app, working ---- */
+  if ($('.phone')) {
   const phone = $('.phone'), grid = $('.p-grid', phone), pbar = $('.p-bar', phone), run = $('.p-run', phone), hist = $('.p-hist', phone);
   const tabs = $$('.p-tabs button', phone), words = [['repost', 'reposts'], ['like', 'likes'], ['favorite', 'favorites']];
   const captions = JSON.parse(phone.dataset.captions);
@@ -259,12 +276,23 @@
   }
   function reset() { turn++; lists = fresh(); picked = new Set(); gone = []; tab = 0; run.classList.remove('up'); hist.classList.remove('up'); refresh(true); }
 
+  // One tile shrinks away, then the rest slide together
+  async function leave(i) {
+    const me = turn, gonner = $(`[data-i="${i}"]`, grid);
+    if (gonner && !calm.matches) { gonner.classList.add('out'); await wait(200); if (me !== turn) return; }
+    const was = new Map($$('button', grid).map(b => [b.dataset.i, b.getBoundingClientRect()]));
+    refresh(true);
+    if (!calm.matches) $$('button', grid).forEach(b => {
+      const a = was.get(b.dataset.i), z = b.getBoundingClientRect();
+      if (a && (a.x !== z.x || a.y !== z.y)) b.animate([{ transform: `translate(${a.x - z.x}px,${a.y - z.y}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.3,1,.4,1)' });
+    });
+  }
   async function clean() {
     const me = ++turn, jobs = [...picked], total = jobs.length, strip = $('.p-strip', run), note = $('.p-note', run), [stop, main] = $$('.p-two button', run);
     let done = 0; paused = false;
     const show = () => { $('.p-num span', run).textContent = done; $('.p-num em', run).textContent = ` / ${total} removed`; $('.p-prog', run).style.setProperty('--v', done / total); };
     $('b', run).textContent = `Removing ${kind(2)}`;
-    strip.innerHTML = ''; stop.hidden = false; stop.textContent = 'Stop'; main.textContent = 'Pause';
+    strip.innerHTML = ''; stop.disabled = main.disabled = stop.hidden = false; stop.textContent = 'Stop'; main.textContent = 'Pause';
     run.classList.add('up'); show(); refresh(); focus(main);
     news.textContent = `Removing ${total} ${kind(total)}.`;
     let halted = false;
@@ -278,8 +306,9 @@
       if (me !== turn) return;
       if (halted) break;
       done++; picked.delete(i); lists[tab] = lists[tab].filter(x => x !== i); gone.unshift([i, tab]);
-      strip.insertAdjacentHTML('afterbegin', art(i)); show(); refresh(true);
+      strip.insertAdjacentHTML('afterbegin', art(i)); show(); leave(i);
     }
+    stop.disabled = main.disabled = true;
     if (!halted) {
       $('b', run).textContent = 'Checking'; note.textContent = 'Looking at your profile again';
       await wait(1100);
@@ -288,6 +317,7 @@
     $('b', run).textContent = halted ? 'Stopped' : 'Done';
     note.textContent = halted ? `${done} removed. ${total - done} left as they were.` : `Checked. ${done === 1 ? 'It’s gone.' : `All ${done} are gone.`}`;
     news.textContent = note.textContent;
+    stop.disabled = main.disabled = false; focus(main);
     stop.textContent = 'History'; main.textContent = 'Done';
     stop.onclick = () => { finish(); back = null; history(); focus($('.p-two button', hist)); }; main.onclick = finish;
   }
@@ -345,13 +375,15 @@
     if (!touched) acts[i]();
   };
   const watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && go2(Math.max(0, steps.indexOf(e.target)))),
-    { rootMargin: matchMedia('(min-width:60rem)').matches ? '-50% 0px -49%' : '-72% 0px -27%' });
+    { rootMargin: matchMedia('(min-width:46rem)').matches ? '-50% 0px -49%' : '-72% 0px -27%' });
   steps.forEach(s => watch.observe(s));
   // Coming back to the top of the section always starts over
   new IntersectionObserver(([e]) => e.isIntersecting && go2(0), { rootMargin: '0px 0px -45%' }).observe($('h2', demo));
   const again = $$('.again');
   phone.addEventListener('click', e => { if (e.isTrusted && !touched) { touched = true; again.forEach(b => { b.hidden = false; }); } }, true);
   again.forEach((b, i) => { b.onclick = () => { touched = false; again.forEach(x => { x.hidden = true; }); steps[i].tabIndex = -1; steps[i].focus({ preventScroll: true }); go2(i); acts[i](); }; });
+
+  }
 
   /* ---- The wordmark cringes when you come close ---- */
   const mark = $('.wordmark'), letters = $$('span', mark);
