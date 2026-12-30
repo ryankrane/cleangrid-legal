@@ -154,18 +154,25 @@
 
   /* ---- How long by hand ---- */
   if ($('#count')) {
-  const range = $('#count'), canvas = $('.byhand canvas'), pen = canvas.getContext('2d');
+  const range = $('#count'), pace = $('#seconds'), canvas = $('.byhand canvas'), pen = canvas.getContext('2d');
+  const spanish = document.documentElement.lang === 'es', word = $('.slide').dataset.items;
+  const number = n => n.toLocaleString(spanish ? 'es-MX' : 'en-US');
   const amount = () => { const v = 10 * 300 ** (range.value / 100); return v < 100 ? Math.round(v / 5) * 5 : v < 1000 ? Math.round(v / 25) * 25 : Math.round(v / 100) * 100; };
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   function time(n) {
-    const m = Math.round(n / 6), h = Math.floor(m / 60);
-    return h ? plural(h, 'hour') + (m % 60 ? ' ' + plural(m % 60, 'minute') : '') : plural(m, 'minute');
+    const sec = n * +pace.value, m = Math.round(sec / 60), h = Math.floor(m / 60);
+    if (sec < 60) return plural(sec, spanish ? 'segundo' : 'second');
+    return [h && plural(h, spanish ? 'hora' : 'hour'), m % 60 && plural(m % 60, spanish ? 'minuto' : 'minute')]
+      .filter(Boolean).join(spanish ? ' y ' : ' ');
   }
   function draw() {
     const n = amount(), ratio = Math.min(2, devicePixelRatio), w = canvas.clientWidth, h = canvas.clientHeight;
     range.style.setProperty('--p', range.value + '%');
-    range.setAttribute('aria-valuetext', `${n} reposts, ${time(n)}`);
-    $$('[data-n]').forEach(e => { e.textContent = n.toLocaleString('en-US'); });
+    pace.style.setProperty('--p', (pace.value - pace.min) / (pace.max - pace.min) * 100 + '%');
+    range.setAttribute('aria-valuetext', `${number(n)} ${word}, ${time(n)}`);
+    pace.setAttribute('aria-valuetext', `${pace.value} ${spanish ? 'segundos' : 'seconds'}, ${time(n)}`);
+    $$('[data-seconds], .slide output').forEach(e => { e.textContent = pace.value; });
+    $$('[data-n]').forEach(e => { e.textContent = number(n); });
     $$('[data-t]').forEach(e => { e.textContent = time(n); });
     if (canvas.width !== w * ratio) { canvas.width = w * ratio; canvas.height = h * ratio; }
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -182,7 +189,7 @@
     const gap = Math.min(2, tw * .1), W = Math.max(1, Math.round((tw - gap) * ratio)), H = Math.max(1, Math.round((th - gap) * ratio));
     if (seconds) {
       const left = Math.max(0, n - done);
-      told.textContent = left ? `${seconds} seconds, and you had nothing to scroll past. In TikTok, count on about ten. ${left.toLocaleString('en-US')} to go.`
+      told.textContent = left ? `${seconds} seconds in the demo. Allow extra time for scrolling. ${number(left)} to go.`
         : `${seconds} seconds. You did them all by hand. Impressive, and a little worrying.`;
     }
     if (!sprite.naturalWidth) return;
@@ -239,6 +246,8 @@
   };
   }
   range.addEventListener('input', draw);
+  pace.addEventListener('input', draw);
+  draw();
   let width = 0; // only a new width needs a new drawing, and an unstyled canvas can't grow by itself
   new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== width && getComputedStyle(canvas).display !== 'inline') { width = w; draw(); } }).observe(canvas);
 

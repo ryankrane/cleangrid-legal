@@ -429,12 +429,12 @@
       $('.chart tbody', result).replaceChildren(...bars.map(b => el('tr', null, el('th', { scope: 'row' }, b.name), el('td', null, num(b.count)))));
     }
 
-    let reposts = [];
+    let visible = [];
     function take(value, sample) {
       if (!value.reposts) return value.failed?.includes('reposts') ? 'The file has a list of reposts, but this page couldn’t read it. Use the rows on your profile instead.'
         : 'This file has no list of reposts. Older files don’t, and some newer ones may not. That doesn’t mean you have none: count the rows on your profile instead.';
       if (!value.reposts.length) return 'The list of reposts in this file is empty. If your profile still shows some, count the rows instead.';
-      reposts = [...value.reposts].sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
+      const reposts = [...value.reposts].sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
       const s = UncLogic.repostStats(reposts);
       fromFile = true; total = s.total; since = s.first ? day(s.first, { year: 'numeric' }) : null;
       draw();
@@ -444,18 +444,43 @@
         s.total > s.unique && fact(num(s.total - s.unique), 'listed more than once')].filter(Boolean));
       $('.chart', result).hidden = !s.months.length;
       if (s.months.length) chart(s.months);
-      const years = [...new Set(reposts.filter(r => r.at).map(r => day(r.at, { year: 'numeric' })))], pick = $('select', result);
+      const yearOf = r => new Date(r.at).getUTCFullYear();
+      const years = [...new Set(reposts.filter(r => r.at).map(yearOf))], pick = $('select', result);
       pick.replaceChildren(el('option', { value: '' }, 'All years'), ...years.map(y => el('option', { value: y }, y)));
-      const list = () => rows($('.list', result), reposts.filter(r => !pick.value || day(r.at, { year: 'numeric' }) === pick.value),
-        r => el('li', null, el('span', null, r.link && !sample ? el('a', { href: r.link, target: '_blank', rel: 'noopener noreferrer' }, 'Open the video') : sample ? 'A made-up video' : 'No link in the file', el('small', null, r.at ? `Reposted ${day(r.at)}` : 'No date'))), 'None in that year.');
-      pick.onchange = list; list();
-      $('.csv', result).hidden = !!sample;
+      const cutoff = $('#cutoff'), reset = $('.reset', result), csv = $('.csv', result);
+      const list = () => {
+        // Date inputs represent UTC midnight. A partial date must never silently include every row.
+        const filtered = !!pick.value || !!cutoff.value;
+        reset.hidden = !filtered && !cutoff.validity.badInput;
+        csv.hidden = !!sample;
+        if (!cutoff.validity.valid) {
+          visible = [];
+          $('.matches', result).textContent = 'Finish entering the date or clear it.';
+          $('.list', result).replaceChildren();
+          csv.disabled = true;
+          return;
+        }
+        visible = filtered ? reposts.filter(r => r.at && (!pick.value || yearOf(r) === +pick.value)
+          && (!cutoff.value || r.at < cutoff.valueAsNumber)) : reposts;
+        const note = filtered && s.undated ? ` ${num(s.undated)} without dates left out.` : '';
+        $('.matches', result).textContent = `${num(visible.length)} of ${many(s.total, 'entry', 'entries')}.${note}`;
+        csv.textContent = filtered ? 'Save matching entries as a spreadsheet' : 'Save as a spreadsheet';
+        csv.disabled = !visible.length;
+        rows($('.list', result), visible,
+          r => el('li', null, el('span', null, r.link && !sample ? el('a', { href: r.link, target: '_blank', rel: 'noopener noreferrer' }, 'Open the video') : sample ? 'A made-up video' : 'No link in the file', el('small', null, r.at ? `Reposted ${day(r.at)}` : 'No date'))), 'No entries match those dates.');
+      };
+      cutoff.value = '';
+      reset.onclick = () => { pick.value = cutoff.value = ''; list(); pick.focus({ preventScroll: true }); };
+      pick.onchange = cutoff.oninput = list;
+      list();
       $('.by-hand', result).textContent = `Undoing them by hand takes ${time(total)}, at ${pace.value} seconds each.`;
       show(result, sample);
       say($('h2', result).textContent);
     }
     dropArea($('.drop', tool), v => take(v), ['reposts']);
-    $('.csv', result).onclick = () => saveCSV('tiktok-reposts.csv', [['date', 'link'], ...reposts.map(r => [r.at ? new Date(r.at).toISOString().slice(0, 10) : '', r.link ?? ''])]);
+    $('.csv', result).onclick = () => {
+      if (visible.length) saveCSV('tiktok-reposts.csv', [['date', 'link'], ...visible.map(r => [r.at ? new Date(r.at).toISOString().slice(0, 10) : '', r.link ?? ''])]);
+    };
     $('.over', result).onclick = () => location.reload();
     $('.sample', tool).onclick = () => {
       const list = [];

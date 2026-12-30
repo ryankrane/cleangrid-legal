@@ -140,10 +140,15 @@ function plausible(ms) {
 
 const unixDate = (seconds) => plausible(Number(seconds) * 1000);
 
-/** "2026-11-01 20:01:00", which TikTok gives in UTC, with or without saying so. */
+/** Read bare TikTok times as UTC. Honor an explicit offset; never roll April 31 into May. */
 function utcDate(text) {
-  const m = isText(text) && /^\s*(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(text);
-  return m ? plausible(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6])) : null;
+  const m = isText(text) && /^\s*(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d:\d\d)(\.\d+)?\s*(UTC|Z|[+-]\d\d:?\d\d)?\s*$/i.exec(text);
+  if (!m) return null;
+  const local = m[1] + 'T' + m[2];
+  const check = Date.parse(local + 'Z');
+  if (!Number.isFinite(check) || new Date(check).toISOString().slice(0, 19) !== local) return null;
+  const zone = m[4]?.startsWith('+') || m[4]?.startsWith('-') ? m[4] : 'Z';
+  return plausible(Date.parse(local + (m[3] ?? '') + zone));
 }
 
 // Instagram writes the months of its HTML files in the language of the export. Keyed by the first letters.
