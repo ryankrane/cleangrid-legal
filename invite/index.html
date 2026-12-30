@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Try Uncringed</title>
+<meta name="description" content="Clear out your old TikTok and Instagram reposts, likes and saved posts.">
+<link rel="icon" href="../assets/icon.png" type="image/png">
+<meta property="og:title" content="Try Uncringed">
+<meta property="og:description" content="Clear out your old TikTok and Instagram reposts, likes and saved posts. Install it, then open this link again.">
+<meta property="og:image" content="https://uncringed.com/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">Uncringed</a></header>
+<main><article>
+<h1>A friend invited you to Uncringed</h1>
+<p class="answer">It clears out your old TikTok and Instagram reposts, likes and saved posts, a few at a time.</p>
+<h2>1. Install it</h2>
+<p><a class="button" href="https://apps.apple.com/app/id6853155982">Get Uncringed for iPhone</a></p>
+<h2>2. Come back and count the invite</h2>
+<p>Open this page again on the same iPhone and tap the button. Your friend then gets more free removals.</p>
+<p><a class="button" id="open" href="#" hidden>Open Uncringed</a></p>
+<p id="none">This link has no invite code in it. Ask your friend to send it again.</p>
+<p class="soft">This page doesn’t send the invite code anywhere. Only the app reads it. <a href="../privacy.html">Privacy</a></p>
+</article></main>
+<script>
+const code = location.hash.slice(1).toUpperCase();
+if (/^[A-Z2-9]{10}$/.test(code)) {
+  const open = document.getElementById('open');
+  open.href = 'uncringed://invite/' + code;
+  open.hidden = false;
+  document.getElementById('none').hidden = true;
+}
+</script>
+</body>
+</html>
