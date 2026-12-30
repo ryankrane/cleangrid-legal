@@ -1,12 +1,12 @@
 # Uncringed
 
-> Uncringed for iPhone is in testing. Sign in to TikTok or Instagram inside the app, review your grid and choose which reposts to remove.
+> Uncringed for iPhone is coming soon to the App Store. Sign in to TikTok or Instagram inside the app, review your grid and choose which reposts to remove.
 
 Not released yet. Coming to the App Store for iPhone. Uncringed by RK Labs, LLC. Not affiliated with TikTok, Instagram or Meta.
 
 - [What is Uncringed?](https://uncringed.com/what-is-uncringed/): maker, price, status, privacy, tests and limits
 - Runs on: iPhone with iOS 17 or later. No Android version
-- Account access: sign in directly on TikTok or Instagram inside Uncringed. Connected features are in testing. The website demo uses sample posts.
+- Account access: sign in directly on TikTok or Instagram inside Uncringed. The website demo uses sample posts.
 - Pricing: the browser tools and demo are free. Free to download, with a limited number of free removals. Uncringed Pro is planned at $5.99 a week or $29.99 a year in the United States.
 
 ## Guides
